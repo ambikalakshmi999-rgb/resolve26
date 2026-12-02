@@ -1,0 +1,104 @@
+{
+  "slug": "resolve26",
+  "name": "Resolve26",
+  "layout": "help",
+  "category": "IT SUPPORT",
+  "heading": "Service desk",
+  "description": "Prioritize incidents, assign ownership and track verified fixes.",
+  "tables": {
+    "tickets": {
+      "label": "Support tickets",
+      "description": "Record impact, assign a technician and capture the resolution.",
+      "fields": {
+        "Subject": "text",
+        "Priority": [
+          "P1 Critical",
+          "P2 High",
+          "P3 Normal",
+          "P4 Low"
+        ],
+        "Status": [
+          "Open",
+          "In progress",
+          "Resolved"
+        ],
+        "Assignee": "text",
+        "Troubleshooting": "note",
+        "Resolution": "note"
+      }
+    },
+    "playbooks": {
+      "label": "Troubleshooting guides",
+      "description": "Keep repeatable diagnostic steps and recovery notes.",
+      "fields": {
+        "Guide": "text",
+        "Category": "text",
+        "Steps": "note",
+        "Verification": "note"
+      }
+    }
+  },
+  "samples": {
+    "tickets": [
+      [
+        "VPN login timeout",
+        "P2 High",
+        "In progress",
+        "Service desk",
+        "Check current tunnel and verify time sync",
+        "Pending"
+      ],
+      [
+        "Printing unavailable",
+        "P3 Normal",
+        "Resolved",
+        "Desktop support",
+        "Confirmed queue was paused",
+        "Resumed queue and verified test page"
+      ],
+      [
+        "SSO failures in finance",
+        "P1 Critical",
+        "Open",
+        "Identity team",
+        "Validate upstream identity service health",
+        "Pending"
+      ]
+    ],
+    "playbooks": [
+      [
+        "VPN triage",
+        "Connectivity",
+        "Verify clock, DNS, and approved client version",
+        "Confirm connection from a managed workstation"
+      ]
+    ]
+  },
+  "metrics": [
+    {
+      "label": "Tracked tickets",
+      "kind": "tickets"
+    },
+    {
+      "label": "Critical incidents",
+      "kind": "tickets",
+      "field": "Priority",
+      "match": "P1 Critical"
+    },
+    {
+      "label": "Resolved tickets",
+      "kind": "tickets",
+      "field": "Status",
+      "match": "Resolved"
+    }
+  ],
+  "report": {
+    "title": "Tickets by priority",
+    "kind": "tickets",
+    "group": "Priority"
+  },
+  "recent": "tickets",
+  "identity": "ALK26",
+  "tagline": "Quiet ambition. Meaningful innovation.",
+  "signature": "Engineered by ALK26."
+}
