@@ -25,7 +25,17 @@
         "Assignee": "text",
         "Troubleshooting": "note",
         "Resolution": "note"
-      }
+      },
+      "rowActions": [
+        {
+          "id": "comment",
+          "label": "Add ticket note",
+          "fields": {
+            "Message": "note"
+          },
+          "admin": false
+        }
+      ]
     },
     "playbooks": {
       "label": "Troubleshooting guides",

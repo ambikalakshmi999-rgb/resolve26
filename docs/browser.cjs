@@ -11,7 +11,7 @@ const assert = require('node:assert/strict');
     await page.getByLabel('Username').fill('workspace-admin');
     await page.getByLabel('Password').fill(process.env.APP_PASSWORD);
     await page.getByRole('button',{name:'Sign in',exact:true}).click();
-    const slug = process.env.APP_SLUG;
+    const slug = 'resolve26';
     if (slug === 'rzak-vault') {
       await page.getByRole('button',{name:'Encrypt new document'}).click();
       await page.getByLabel('Title',{exact:true}).fill('Local fixture — handover notes');
@@ -42,11 +42,24 @@ const assert = require('node:assert/strict');
       if (slug === 'nimbus26') await page.locator('[data-target]').first().click();
       if (slug === 'ra-core') await page.getByRole('button',{name:'Active incidents',exact:true}).click();
     }
+    await page.getByLabel('Appearance').selectOption('Light');
     await page.screenshot({path:'docs/workflow.png',fullPage:true});
     if (await page.locator('dialog').isVisible()) await page.getByRole('button',{name:'Close dialog'}).click();
     await page.setViewportSize({width:390,height:844});
+    await page.getByLabel('Appearance').selectOption('Dark');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth),false,'Mobile layout overflow');
     await page.screenshot({path:'docs/mobile-workflow.png',fullPage:true});
+    await page.getByLabel('Data source').selectOption('workspace');
+    await page.getByRole('button',{name:'New ticket'}).click();
+    for (const [label,value] of [['Subject','Fixture incident'],['Assignee','Operator'],['Troubleshooting','Check status'],['Resolution','Pending']]) {
+      await page.getByLabel(label,{exact:true}).fill(value);
+    }
+    await page.getByRole('button',{name:'Save',exact:true}).click();
+    await page.getByRole('button',{name:'Add ticket note'}).click();
+    await page.getByLabel('Message').fill('<b>Fixture evidence</b>');
+    await page.getByRole('button',{name:'Save',exact:true}).click();
+    await page.getByText('<b>Fixture evidence</b>',{exact:true}).waitFor();
     await page.getByRole('button',{name:'Sign out'}).click();
     await page.getByRole('heading',{name:'Sign in'}).waitFor();
     assert.deepEqual(errors,[]);

@@ -35,5 +35,8 @@ function ticketDetail(row) {
   return '<small>' + source(row) + ' · Ticket #' + row.id + '</small><h2 tabindex="-1">' + escape(t.Subject) +
     '</h2><p>' + escape(t.Priority) + ' · ' + escape(t.Status) + ' · Assigned to ' + escape(t.Assignee) +
     '</p><h3>Troubleshooting</h3><p>' + escape(t.Troubleshooting) + '</p><h3>Resolution</h3><p>' +
-    escape(t.Resolution) + '</p>' + editButton('tickets',row,'Update assignment or resolution');
+    escape(t.Resolution) + '</p>' + editButton('tickets',row,'Update assignment or resolution') +
+    '<h3>Conversation</h3>' + (t.Conversation || []).map(entry =>
+      '<article><small>'+escape(entry.author+' · '+displayTime(entry.time))+'</small><p>'+escape(entry.message)+'</p></article>'
+    ).join('') + actionButton('comment','Add ticket note',row);
 }
