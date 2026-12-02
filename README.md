@@ -1,32 +1,13 @@
 # Resolve26
 
-Prioritize incidents, assign ownership and track verified fixes.
+ALK26’s help desk opens directly to the ticket inbox. Filter on P1–P4, select a ticket, and read its owner, troubleshooting notes and resolution without leaving the queue. Keep repeatable steps and verification criteria in a separate playbook library.
 
-**ALK26** · Quiet ambition. Meaningful innovation.
+![Sample inbox and ticket detail](docs/workflow.png)
 
-![Desktop dashboard using labeled sample data](docs/dashboard.png)
+To try the workflow, load samples and pick the highest-priority ticket. In Workspace, create a ticket with a pending resolution, then record the fix before changing its status to Resolved. The server rejects closure while the resolution reads Pending.
 
-[Mobile dashboard](docs/mobile.png)
+## Local help desk
 
-## Run locally
+With Node 24+, copy `.env.example` to `.env`. Set a temporary `APP_PASSWORD` of at least 12 characters, then run `node --env-file-if-exists=.env server.mjs user workspace-admin admin` and clear the password from the shell. Run `npm start`, then sign in at http://127.0.0.1:3000.
 
-Requires Node.js 24 or newer. The app uses native HTTP, SQLite and browser JavaScript. It has no npm dependencies.
-
-1. Copy `.env.example` to `.env` and configure any project-specific settings.
-2. Temporarily set the `APP_PASSWORD` environment variable to a unique password of at least 12 characters. Run `node --env-file-if-exists=.env server.mjs user workspace-admin admin`. Remove the password from your shell environment afterward. To provision a reader or standard account, use a different username and the `member` role.
-3. Run `npm start`. Open [http://127.0.0.1:3000](http://127.0.0.1:3000) and sign in.
-4. Select **Load sample data** to populate a labeled sample dashboard. Use **Workspace** in the overview data selector to view live and manually entered records.
-
-## Workflow
-
-Use Support tickets to classify impact from P1 to P4, assign an owner and track investigation notes. Closing a ticket requires a resolution. Keep repeatable steps and verification procedures in Troubleshooting guides.
-
-## Architecture and deployment
-
-The browser interface calls a same-origin JSON API. The server validates requests and keeps sessions and account-scoped records in a local SQLite database. SQLite uses WAL mode. Back up the database consistently using SQLite's backup facilities or stop the process before copying the database and its companion files.
-
-Deploy each repository separately under a dedicated non-root service account. Attach persistent storage for `DB_PATH`. Use one Node process per database, a reverse proxy with HTTPS and its public HTTPS origin in `APP_ORIGIN`. Set `COOKIE_SECURE=1` and keep the app bound to loopback when the proxy is on the same host. Enforce proxy request limits and use edge rate limits for Internet-facing deployment. Application login throttling is per Node process and socket peer.
-
-Run `npm test` for the included HTTP regression suite. The optional browser smoke test under `docs/` was run using Playwright and Chromium against an isolated local instance.
-
-Engineered by ALK26.
+Tickets and guides are account-scoped in SQLite. Assignee is a record field, and troubleshooting is stored as notes. Shared queues and threaded conversations require a future team-account model. Run `npm test` for ticket and session regressions.
